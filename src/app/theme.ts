@@ -21,7 +21,7 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          backgroundColor: "rgba(253, 250, 243, 0.8)",
+          backgroundColor: "var(--nav-bg)",
           backdropFilter: "blur(10px)",
           borderBottom: "1px solid var(--border-color)",
         },

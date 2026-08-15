@@ -1,8 +1,8 @@
 :root {
-  --background: #fdfaf3; /* Soft cream background */
-  --foreground: #26547c; /* Deep Blue from palette for text */
-  --border-color: rgba(38, 84, 124, 0.15); /* Subtile Deep Blue borders */
-  --grid-color: rgba(38, 84, 124, 0.05); /* Very subtle grid */
+  --background: #fdfaf3;
+  --foreground: #26547c;
+  --border-color: rgba(38, 84, 124, 0.15);
+  --grid-color: rgba(38, 84, 124, 0.05);
 
   --accent-orange: #ff5e29;
   --soft-orange: #ff8257;
@@ -11,10 +11,12 @@
   --deep-blue: #26547c;
   --sky-blue: #c4d7f2;
 
-  --tech-color: #5b7a94; /* Muted version of deep blue */
+  --tech-color: #5b7a94;
+  --card-color: var(--deep-blue);
+  --nav-bg: rgba(253, 250, 243, 0.8);
+  --code-bg: rgba(38, 84, 124, 0.06);
   --mono-font: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
 
-  /* Tag Color Mappings */
   --tag-blue-bg: var(--sky-blue);
   --tag-blue-text: var(--deep-blue);
   --tag-teal-bg: var(--sage);
@@ -27,8 +29,43 @@
   --tag-green-text: #ffffff;
 }
 
+[data-theme="dark"] {
+  --background: #0f1419;
+  --foreground: #e8eef4;
+  --border-color: rgba(196, 215, 242, 0.14);
+  --grid-color: rgba(196, 215, 242, 0.04);
+
+  --accent-orange: #ff7a4d;
+  --soft-orange: #ff8257;
+  --peach: #ffb191;
+  --sage: #7fb685;
+  --deep-blue: #c4d7f2;
+  --sky-blue: #1a2d42;
+
+  --tech-color: #9bb0c4;
+  --card-color: var(--foreground);
+  --nav-bg: rgba(15, 20, 25, 0.85);
+  --code-bg: rgba(196, 215, 242, 0.08);
+
+  --tag-blue-bg: #1a2d42;
+  --tag-blue-text: #c4d7f2;
+  --tag-teal-bg: #1e3d32;
+  --tag-teal-text: #7fb685;
+  --tag-purple-bg: #3d2a22;
+  --tag-purple-text: #ffb191;
+  --tag-orange-bg: #3d2418;
+  --tag-orange-text: #ff8257;
+  --tag-green-bg: #1e3d32;
+  --tag-green-text: #7fb685;
+}
+
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -43,6 +80,7 @@ body {
     linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
   background-size: 40px 40px;
   color: var(--foreground);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 * {

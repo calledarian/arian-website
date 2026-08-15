@@ -21,7 +21,9 @@
     "next": "^15.5.20",
     "next-sitemap": "^4.2.3",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "react-icons": "^5.7.0",
+    "swiper": "^14.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
