@@ -1,16 +1,25 @@
-import { Box } from "@mui/material";
-import Header from "./components/Header";
-import Section from "./components/Section";
-import TrustSlider from "./components/TrustSlider";
+import { site } from "./data/content";
+import { pageMetadata } from "@/lib/seo";
+
+import HeroSection from "./components/home/HeroSection";
+import ServicesNumbered from "./components/home/ServicesNumbered";
+import SelectedWork from "./components/home/SelectedWork";
+
+export const metadata = {
+  ...pageMetadata({
+    title: site.name,
+    description: site.description,
+    path: "/",
+  }),
+  title: { absolute: site.title },
+};
 
 export default function HomePage() {
   return (
-    <Box>
-      <Header />
-
-      <Section id="trust" title="Worked with">
-        <TrustSlider />
-      </Section>
-    </Box>
+    <>
+      <HeroSection />
+      <ServicesNumbered />
+      <SelectedWork />
+    </>
   );
 }

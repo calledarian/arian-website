@@ -1,61 +1,105 @@
-export type WorkTagColor = "blue" | "teal" | "purple" | "orange";
+export type ShowcaseMediaKind = "logo" | "screenshot" | "appIcon";
 
-export interface WorkItem {
-  id: number;
+export interface ShowcaseItem {
+  id: string;
   title: string;
-  thumbnail: string;
   description: string;
-  href: string;
   tag: string;
-  tagColor: WorkTagColor;
+  href: string;
+  image: string;
+  mediaKind: ShowcaseMediaKind;
+  external?: boolean;
 }
 
-export const WORK_ITEMS: WorkItem[] = [
+/** Selected work grid on home and /work */
+export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
-    id: 1,
+    id: "cheddybytes",
+    title: "CheddyBytes",
+    description: "Product studio in Phnom Penh. I work here as a software engineer.",
+    tag: "Company",
+    href: "https://cheddybytes.com/",
+    image: "/partners/cheddybytes.svg",
+    mediaKind: "logo",
+    external: true,
+  },
+  {
+    id: "web-essentials",
+    title: "Web Essentials Co., Ltd.",
+    description: "Cambodia-based agency where I started in a production app team.",
+    tag: "Company",
+    href: "https://web-essentials.co/",
+    image: "/partners/web-essentials-on-light.svg",
+    mediaKind: "logo",
+    external: true,
+  },
+  {
+    id: "podiatry",
+    title: "Podiatry and Manual Therapy",
+    description: "Content-managed clinic site in Perth the staff update themselves.",
+    tag: "Client",
+    href: "https://www.podiatryandmanualtherapy.com.au/",
+    image: "/work/podiatry-manual-therapy.jpg",
+    mediaKind: "screenshot",
+    external: true,
+  },
+  {
+    id: "bec",
+    title: "Cambodia Bible Education Centre",
+    description: "Public site at bec.cheddybytes.com with a Contentful-backed CMS.",
+    tag: "Client",
+    href: "https://bec.cheddybytes.com/",
+    image: "/work/bec-home.jpg",
+    mediaKind: "screenshot",
+    external: true,
+  },
+  {
+    id: "biblia",
+    title: "Biblia: Bible Study & Reader",
+    description:
+      "Offline Bible app from CheddyBytes: parallel translations, Strong's, reading plans, commentaries.",
+    tag: "App",
+    href: "https://biblia.cheddybytes.com/",
+    image: "/work/biblia-icon.png",
+    mediaKind: "appIcon",
+    external: true,
+  },
+  {
+    id: "cms-platform",
     title: "CMS Platform for Educational Organization",
-    thumbnail: "/CMS/cambodia-bible-education-centre-3.png",
     description:
-      "Built a centralized system allowing an educational organization to manage content, events, and internal updates through a secure admin dashboard.",
-    href: "/blog/cms-platform",
+      "Contentful model and admin for pages, articles, events, and resources on bec.cheddybytes.com.",
     tag: "CMS",
-    tagColor: "blue",
+    href: "/work/cms-platform",
+    image: "/work/contentful-bec.png",
+    mediaKind: "screenshot",
   },
   {
-    id: 2,
+    id: "tour-system",
     title: "Tour Booking Management System",
-    thumbnail: "/BMS/booking-management-system.png",
-    description:
-      "A booking system for tour operations enabling automated reservations, package management, and admin control.",
-    href: "/blog/tour-system",
+    description: "Bookings, packages, and admin for a tour operator replacing manual tracking.",
     tag: "Booking",
-    tagColor: "teal",
+    href: "/work/tour-system",
+    image: "/BMS/booking-management-system-4.png",
+    mediaKind: "screenshot",
   },
   {
-    id: 3,
+    id: "food-ordering-webapp",
     title: "Restaurant Ordering System (Telegram Mini App)",
-    thumbnail: "/SHW/new_order.jpg",
-    description:
-      "Telegram-based ordering system where users place orders and backend bot manages workflow automation.",
-    href: "/blog/food-ordering-webapp",
+    description: "Customers order in Telegram; a NestJS bot handles routing for staff.",
     tag: "Telegram",
-    tagColor: "purple",
+    href: "/work/food-ordering-webapp",
+    image: "/SHW/menu.png",
+    mediaKind: "screenshot",
   },
   {
-    id: 4,
+    id: "expo-audio-waveform",
     title: "Expo Audio Waveform Visualizer",
-    thumbnail: "/EXPO/waveform.jpg",
     description:
-      "A visualizer for expo audio waveforms, showcasing real-time audio processing capabilities.",
-    href: "/blog/expo-audio-waveform",
+      "Technical write-up on building a responsive voice recorder UI with live metering — useful when your product needs in-app audio capture.",
     tag: "Audio",
-    tagColor: "orange",
+    href: "/work/expo-audio-waveform",
+    image: "/work/expo-audio-waveform.png",
+    mediaKind: "screenshot",
   },
 ];
-
-export const TAG_STYLES: Record<WorkTagColor, { bg: string; color: string }> = {
-  blue: { bg: "var(--tag-blue-bg)", color: "var(--tag-blue-text)" },
-  teal: { bg: "var(--tag-teal-bg)", color: "var(--tag-teal-text)" },
-  purple: { bg: "var(--tag-purple-bg)", color: "var(--tag-purple-text)" },
-  orange: { bg: "var(--tag-orange-bg)", color: "var(--tag-orange-text)" },
-};

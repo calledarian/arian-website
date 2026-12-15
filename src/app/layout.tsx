@@ -1,172 +1,89 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import Script from "next/script";
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
-import { ThemeProvider } from '@mui/material/styles';
-import theme from './theme';
-import { Box } from "@mui/material";
 
 import "./globals.css";
 
-import NavigationBar from "./layouts/navigationBar";
-import Footer from "./layouts/footer";
-import { ThemeModeProvider } from "./components/ThemeModeProvider";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const siteUrl = "https://arian.cheddybytes.com";
+import { site, designCssVars } from "./data/content";
+import SiteFooter from "@/components/site/SiteFooter";
+import SiteHeader from "@/components/site/SiteHeader";
+import { organizationGraph } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-
+  metadataBase: new URL(site.url),
   title: {
-    default: "Arian Khademolghorani — Full-Stack Developer",
-    template: "%s | Arian Khademolghorani",
+    default: site.title,
+    template: `%s | ${site.name}`,
   },
-
-  description:
-    "Full-stack developer building scalable web applications, CMS platforms, dashboards, API integrations, software solutions using Next.js and NestJS.",
-
-  keywords: [
-    "Arian Khademolghorani",
-    "Calledarian",
-    "Full-Stack Developer",
-    "Software Engineer",
-    "Next.js Developer",
-    "NestJS Developer",
-    "CMS Development",
-    "Dashboard Development",
-    "API Integration",
-    "Web Development",
-    "Automation Systems",
-    "Custom Software Solutions",
-  ],
-
-  authors: [{ name: "Arian Khademolghorani", url: siteUrl }],
-  creator: "Arian Khademolghorani",
-  publisher: "Arian Khademolghorani",
-  alternates: { canonical: "/" },
-
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
   openGraph: {
-    title: "Arian Khademolghorani — Full-Stack Developer",
-    description:
-      "Building systems, scalable web applications, dashboards, CMS platforms, and API integrations tailored for real-world operations.",
-    url: siteUrl,
-    siteName: "Arian Khademolghorani Portfolio",
+    title: site.title,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     images: [
       {
-        url: `${siteUrl}/arian/arian-khademolghorani.webp`,
+        url: `${site.url}/arian/arian-khademolghorani.webp`,
         width: 1200,
         height: 630,
-        alt: "Arian Khademolghorani — Full-Stack Developer",
+        alt: site.name,
       },
     ],
-    locale: "en_US",
+    locale: "en_KH",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Arian Khademolghorani — Full-Stack Developer",
-    description:
-      "Full-stack developer specializing in scalable web applications, dashboards, CMS systems, and API integrations.",
-    images: [`${siteUrl}/arian/arian-khademolghorani.webp`],
+    title: site.title,
+    description: site.description,
+    images: [`${site.url}/arian/arian-khademolghorani.webp`],
   },
-
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-
-  category: "technology",
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Arian Khademolghorani",
-    alternateName: ["Arian Khademolghorani", "Calledarian"],
-    url: siteUrl,
-    image: `${siteUrl}/arian/arian-khademolghorani.webp`,
-    jobTitle: "Full-Stack Software Developer",
-    description:
-      "Full-stack developer focused on scalable software, CMS platforms, dashboards, automation systems, and API integrations.",
-    knowsAbout: [
-      "Next.js", "React", "NestJS", "TypeScript",
-      "API Integration", "CMS Development", "Dashboard Development",
-      "Automation Systems", "Full-Stack Development", "Software",
-    ],
-    sameAs: [
-      "https://github.com/calledarian",
-      "https://linkedin.com/in/arian-khademolghorani",
-    ],
-  };
+  const structuredData = organizationGraph();
 
   return (
-    <html lang="en" className={dmSans.variable} suppressHydrationWarning>
-      <head>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem('arian-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`}
+    <html
+      lang="en-KH"
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      style={designCssVars()}
+    >
+      <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+        <Script
+          id="structured-data"
+          type="application/ld+json"
+          strategy="afterInteractive"
+        >
+          {JSON.stringify(structuredData)}
         </Script>
-      </head>
-      <body
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          minHeight: "100vh",
-          fontFamily: "var(--font-dm-sans), 'Helvetica Neue', Helvetica, sans-serif",
-        }}
-      >
-        <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>
-            <ThemeModeProvider>
-              <Script
-                id="structured-data"
-                type="application/ld+json"
-                strategy="afterInteractive"
-              >
-                {JSON.stringify(structuredData)}
-              </Script>
 
-              <Script
-                src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-                strategy="afterInteractive"
-              />
-
-              <Script id="google-analytics" strategy="afterInteractive">
-                {`
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){ dataLayer.push(arguments); }
                 gtag('js', new Date());
                 gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
               `}
-              </Script>
+            </Script>
+          </>
+        )}
 
-              <NavigationBar />
-
-              <Box component="main" sx={{ flex: 1 }}>
-                {children}
-              </Box>
-
-              <Footer />
-            </ThemeModeProvider>
-          </ThemeProvider>
-        </AppRouterCacheProvider>
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

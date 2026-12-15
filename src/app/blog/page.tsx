@@ -1,16 +1,13 @@
-import Section from "../components/Section";
-import WorkGrid from "../components/WorkGrid";
+import BlogWorkList from "../components/BlogWorkList";
+import { site } from "../data/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Work",
-  description:
-    "Selected work — CMS platforms, booking systems, automation workflows, and case studies by Arian Khademolghorani.",
-};
+  description: `Case studies and selected work — ${site.pitch}`,
+  path: "/blog",
+});
 
-export default function WorkPage() {
-  return (
-    <Section id="work" title="Selected Work" noBorder>
-      <WorkGrid />
-    </Section>
-  );
+export default function LegacyWorkPage() {
+  return <BlogWorkList />;
 }

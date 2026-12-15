@@ -1,46 +1,27 @@
 "use client";
 
-import {
-  Box,
-  Container,
-  Typography,
-  Paper,
-  List,
-  ListItem,
-} from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
-import FadeIn from "../utils/fadeIn";
-import type { CaseImage, CaseStudy } from "../data/caseStudies";
 import type { ReactNode } from "react";
 
-/** Renders light markdown: **bold** and `code` only. */
+import type { CaseImage, CaseStudy } from "../data/caseStudies";
+import SiteContainer from "@/components/layout/SiteContainer";
+
 function formatInline(text: string): ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <Box component="strong" key={i} sx={{ fontWeight: 700, color: "var(--foreground)" }}>
-          {part.slice(2, -2)}
-        </Box>
-      );
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith("`") && part.endsWith("`")) {
       return (
-        <Box
-          component="code"
+        <code
           key={i}
-          className="mono"
-          sx={{
-            fontSize: "0.9em",
-            px: 0.5,
-            background: "var(--code-bg)",
-            border: "1px solid var(--border-color)",
-          }}
+          className="rounded-sm border border-border bg-muted px-1 font-mono text-[0.9em]"
         >
           {part.slice(1, -1)}
-        </Box>
+        </code>
       );
     }
     return part;
@@ -49,51 +30,31 @@ function formatInline(text: string): ReactNode {
 
 function SectionImageGrid({ images }: { images: CaseImage[] }) {
   return (
-    <Box
-      sx={{
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
-        gap: 2.5,
-        mt: 3,
-      }}
-    >
+    <div className="mt-4 grid gap-4 sm:grid-cols-2">
       {images.map((img) => (
-        <Box
+        <div
           key={img.src}
-          sx={{
-            position: "relative",
-            width: "100%",
-            aspectRatio: "16 / 10",
-            overflow: "hidden",
-            background: "var(--grid-color)",
-            border: "1px solid var(--border-color)",
-            transition: "border-color 0.2s ease",
-            "&:hover": { borderColor: "var(--accent-orange)" },
-          }}
+          className="relative aspect-[16/10] overflow-hidden border border-border"
         >
-          <Image
-            src={img.src}
-            alt={img.alt}
-            fill
-            style={{ objectFit: "cover" }}
-          />
-        </Box>
+          <Image src={img.src} alt={img.alt} fill className="object-cover" />
+        </div>
       ))}
-    </Box>
+    </div>
   );
 }
 
-export default function CaseStudyView({ study }: { study: CaseStudy }) {
-  // #region agent log
-  if (study.slug === "tour-system") {
-    const sectionIds = study.sections.map((s) => s.id);
-    const dupes = sectionIds.filter((id, i) => sectionIds.indexOf(id) !== i);
-    fetch('http://127.0.0.1:7404/ingest/3cd3f7fa-fe49-40e3-bbbf-c195ab05acfc',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'824ad6'},body:JSON.stringify({sessionId:'824ad6',runId:'post-fix',hypothesisId:'A',location:'CaseStudyView.tsx',message:'tour-system section ids',data:{sectionIds,dupes,count:study.sections.length},timestamp:Date.now()})}).catch(()=>{});
-  }
-  if (study.slug === "expo-audio-waveform") {
-    fetch('http://127.0.0.1:7404/ingest/3cd3f7fa-fe49-40e3-bbbf-c195ab05acfc',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'824ad6'},body:JSON.stringify({sessionId:'824ad6',runId:'post-fix',hypothesisId:'B',location:'CaseStudyView.tsx',message:'expo page extras',data:{hasHero:!!study.heroImage,heroSrc:study.heroImage?.src,hasWrapUp:!!study.wrapUp,codeSections:study.sections.filter(s=>!!s.codeSnippet).length,sectionCount:study.sections.length},timestamp:Date.now()})}).catch(()=>{});
-  }
-  // #endregion
+type CaseStudyViewProps = {
+  study: CaseStudy;
+  listPath?: string;
+  schemaPath?: string;
+};
+
+export default function CaseStudyView({
+  study,
+  listPath = "/work",
+  schemaPath,
+}: CaseStudyViewProps) {
+  const jsonPath = schemaPath ?? `${listPath}/${study.slug}`;
 
   return (
     <>
@@ -104,185 +65,79 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
           headline: study.title,
           description: study.description,
           author: { "@type": "Person", name: "Arian Khademolghorani" },
+          mainEntityOfPage: jsonPath.startsWith("http")
+            ? jsonPath
+            : `https://arian.cheddybytes.com${jsonPath}`,
         })}
       </Script>
 
-      <Container maxWidth="md" sx={{ py: { xs: 4, md: 6 } }}>
-        <Typography
-          component={Link}
-          href="/blog"
-          className="mono"
-          sx={{
-            display: "inline-block",
-            fontSize: "12px",
-            fontWeight: 700,
-            color: "var(--tech-color)",
-            mb: 3,
-            textDecoration: "none",
-            "&:hover": { color: "var(--accent-orange)" },
-          }}
-        >
-          ← Work
-        </Typography>
-
-        <Typography
-          variant="h3"
-          component="h1"
-          gutterBottom
-          sx={{
-            fontSize: { xs: "2rem", sm: "2.75rem" },
-            fontWeight: 800,
-            letterSpacing: "-0.02em",
-            color: "var(--foreground)",
-          }}
-        >
-          {study.title}
-        </Typography>
-
-        <Typography
-          sx={{
-            fontSize: "15px",
-            color: "var(--tech-color)",
-            lineHeight: 1.7,
-            mb: study.heroImage ? 3 : 4,
-            maxWidth: 640,
-          }}
-        >
-          {study.description}
-        </Typography>
-
-        {study.heroImage && (
-          <Box
-            sx={{
-              position: "relative",
-              width: "100%",
-              aspectRatio: "16 / 9",
-              mb: 4,
-              overflow: "hidden",
-              background: "var(--grid-color)",
-              border: "1px solid var(--border-color)",
-            }}
+      <article className="py-12 md:py-14">
+        <SiteContainer>
+          <Link
+            href={listPath}
+            className="mb-8 inline-block text-sm text-muted-foreground inline-link"
           >
-            <Image
-              src={study.heroImage.src}
-              alt={study.heroImage.alt}
-              fill
-              priority
-              style={{ objectFit: "cover" }}
-            />
-          </Box>
-        )}
+            ← Work
+          </Link>
 
-        {study.sections.map((section, i) => (
-          <FadeIn key={section.id} delay={Math.min(i * 120, 360)}>
-            <Paper
-              elevation={0}
-              sx={{
-                py: 3,
-                px: { xs: 2, sm: 4 },
-                mb: 3,
-                background: "var(--background)",
-                color: "var(--foreground)",
-                border: "1px solid var(--border-color)",
-                borderRadius: 0,
-              }}
-            >
-              <Typography
-                variant="h5"
-                sx={{ color: "var(--card-color)", mb: 1, fontWeight: 800 }}
+          <h1 className="max-w-3xl text-2xl font-medium md:text-3xl">{study.title}</h1>
+          <p className="mt-4 max-w-3xl text-muted-foreground">{study.description}</p>
+
+          {study.heroImage && (
+            <div className="relative mt-8 aspect-video max-w-3xl overflow-hidden border border-border">
+              <Image
+                src={study.heroImage.src}
+                alt={study.heroImage.alt}
+                fill
+                priority
+                className="object-cover"
+              />
+            </div>
+          )}
+
+          <div className="mt-10 max-w-3xl">
+            {study.sections.map((section) => (
+              <section
+                key={section.id}
+                className="border-t border-border py-8 first:border-t-0 first:pt-0"
               >
-                {section.title}
-              </Typography>
+                <h2 className="text-lg font-medium">{section.title}</h2>
+                <div className="mt-3 space-y-3 text-sm text-muted-foreground">
+                  {section.content && (
+                    <p className="leading-relaxed">{formatInline(section.content)}</p>
+                  )}
+                  {section.codeSnippet && (
+                    <pre className="overflow-x-auto border border-border bg-muted p-4 font-mono text-xs">
+                      <code>{section.codeSnippet}</code>
+                    </pre>
+                  )}
+                  {section.listItems && (
+                    <ul className="list-disc space-y-2 pl-5">
+                      {section.listItems.map((item) => (
+                        <li key={item}>{formatInline(item)}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.images && <SectionImageGrid images={section.images} />}
+                </div>
+              </section>
+            ))}
 
-              {section.content && (
-                <Typography sx={{ color: "var(--tech-color)", mb: 2, lineHeight: 1.7 }}>
-                  {formatInline(section.content)}
-                </Typography>
-              )}
+            {study.wrapUp && (
+              <section className="border-t border-border py-8">
+                <h2 className="text-lg font-medium">{study.wrapUp.title}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {study.wrapUp.content}
+                </p>
+              </section>
+            )}
 
-              {section.codeSnippet && (
-                <Box
-                  component="pre"
-                  className="mono"
-                  sx={{
-                    p: 2,
-                    mb: 2,
-                    overflow: "auto",
-                    fontSize: "12px",
-                    lineHeight: 1.55,
-                    background: "var(--code-bg)",
-                    border: "1px solid var(--border-color)",
-                    color: "var(--foreground)",
-                  }}
-                >
-                  <code>{section.codeSnippet}</code>
-                </Box>
-              )}
-
-              {section.listItems && (
-                <List>
-                  {section.listItems.map((item) => (
-                    <ListItem
-                      key={item}
-                      sx={{
-                        display: "list-item",
-                        color: "var(--card-color)",
-                        py: 0.5,
-                        listStyleType: "disc",
-                        ml: 2.5,
-                      }}
-                    >
-                      {formatInline(item)}
-                    </ListItem>
-                  ))}
-                </List>
-              )}
-
-              {section.images && <SectionImageGrid images={section.images} />}
-            </Paper>
-          </FadeIn>
-        ))}
-
-        {study.wrapUp && (
-          <FadeIn delay={400}>
-            <Paper
-              elevation={0}
-              sx={{
-                py: 3,
-                px: { xs: 2, sm: 4 },
-                mb: 3,
-                background: "var(--background)",
-                color: "var(--foreground)",
-                border: "1px solid var(--border-color)",
-                borderRadius: 0,
-              }}
-            >
-              <Typography
-                variant="h5"
-                sx={{ color: "var(--card-color)", mb: 1, fontWeight: 800 }}
-              >
-                {study.wrapUp.title}
-              </Typography>
-              <Typography sx={{ color: "var(--tech-color)", lineHeight: 1.7 }}>
-                {study.wrapUp.content}
-              </Typography>
-            </Paper>
-          </FadeIn>
-        )}
-
-        {study.footerNote && (
-          <Typography
-            sx={{
-              mt: 2,
-              fontStyle: "italic",
-              color: "var(--tech-color)",
-              fontSize: "14px",
-            }}
-          >
-            {study.footerNote}
-          </Typography>
-        )}
-      </Container>
+            {study.footerNote && (
+              <p className="text-sm italic text-muted-foreground">{study.footerNote}</p>
+            )}
+          </div>
+        </SiteContainer>
+      </article>
     </>
   );
 }

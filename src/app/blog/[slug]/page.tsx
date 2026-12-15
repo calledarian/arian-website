@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
+
 import CaseStudyView from "@/app/components/CaseStudyView";
 import {
   getAllCaseStudySlugs,
   getCaseStudy,
 } from "@/app/data/caseStudies";
+import { pageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -14,16 +15,17 @@ export function generateStaticParams() {
   return getAllCaseStudySlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return { title: "Work" };
 
-  return {
+  return pageMetadata({
     title: study.title,
     description: study.description,
-    alternates: { canonical: `/blog/${study.slug}` },
-  };
+    path: `/blog/${study.slug}`,
+    ogType: "article",
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -31,5 +33,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
-  return <CaseStudyView study={study} />;
+  return (
+    <CaseStudyView
+      study={study}
+      listPath="/blog"
+      schemaPath={`/blog/${study.slug}`}
+    />
+  );
 }
